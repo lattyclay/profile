@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Resume</title>
+    <style>
+        /* Global Styles & Dark Purple Theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #120d1e; /* Deep dark purple */
+            color: #e5def0; /* Soft off-white for comfortable reading */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        /* Resume Container */
+        .resume-container {
+            background-color: #1d1630; /* Slightly lighter purple for contrast */
+            width: 100%;
+            max-width: 750px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid #2d2249;
+        }
+
+        /* Header Section */
+        .resume-header {
+            background: linear-gradient(135deg, #2d1b4e, #4c2a85); /* Vibrant purple gradient */
+            padding: 2.5rem 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Profile Picture Placeholder */
+        .profile-pic {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid #7c4dff;
+            object-fit: cover;
+            background-color: #251c3a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #bfaed6;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .header-info h1 {
+            font-size: 2.2rem;
+            color: #ffffff;
+            margin-bottom: 0.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .header-info .title-sub {
+            font-size: 1rem;
+            color: #b388ff;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Contact Details Bar */
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: #d1c4e9;
+            margin-top: 0.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* Main Body Content */
+        .resume-body {
+            padding: 2.5rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: #b388ff; /* Radiant accent purple */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #2d2249;
+            padding-bottom: 0.4rem;
+        }
+
+        /* Typography & Layout inside sections */
+        .intro-text {
+            line-height: 1.6;
+            font-size: 1.05rem;
+            color: #cfc5e0;
+        }
+
+        .card {
+            background-color: #251c3a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #7c4dff;
+            margin-bottom: 1rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .card-subtitle {
+            font-size: 1rem;
+            color: #bfaed6;
+            margin-bottom: 0.8rem;
+            font-style: italic;
+        }
+
+        .date-badge {
+            background-color: #312252;
+            color: #d1c4e9;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Lists */
+        .bullet-list {
+            list-style: none;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+            color: #cfc5e0;
+        }
+
+        .bullet-list li::before {
+            content: "•";
+            color: #7c4dff; /* Accent color bullets */
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .reference-text {
+            font-style: italic;
+            color: #bfaed6;
+        }
+
+        /* Roadmap Link Styling */
+        .roadmap-container {
+            display: flex;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .roadmap-link {
+            color: #b388ff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .roadmap-link:hover {
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(179, 136, 255, 0.6);
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 600px) {
+            .card-header {
+                flex-direction: column;
+            }
+            .date-badge {
+                align-self: flex-start;
+            }
+            .resume-header {
+                padding: 2rem 1rem;
+            }
+            .resume-body {
+                padding: 1.5rem 1rem;
+            }
+            .contact-info {
+                flex-direction: column;
+                gap: 0.4rem;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        <!-- Header with Profile Picture & Contact Details -->
+        <header class="resume-header">
+            <img src="profile.jpg" alt="Profile Picture" class="profile-pic" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="profile-pic" style="display:none; flex-direction:column;">Photo Here</div>
+            
+            <div class="header-info">
+                <h1>LATIFA CLAY</h1>
+                <p class="title-sub">IT Specialist & Strategic Support</p>
+                
+                <div class="contact-info">
+                    <span class="contact-item">📞 +254756553635/+254711273098</span>
+                    <span class="contact-item">✉️ writtelc@gmail.com</span>
+                    <span class="contact-item">📍 Mombasa, Kenya</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="resume-body">
+            <!-- Introduction Section -->
+            <section class="section">
+                <h2 class="section-title">Introduction</h2>
+                <p class="intro-text">
+                    I am a dedicated graduate focused on providing strategic support to any technical industry.
+                </p>
+            </section>
+
+            <!-- Experience Section -->
+            <section class="section">
+                <h2 class="section-title">Experience</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Assistant Secretary</div>
+                            <div class="card-subtitle">Mbheni Primary School</div>
+                        </div>
+                        <span class="date-badge">May 2025 – May 2026</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Data entry</li>
+                        <li>Enquire personal</li>
+                        <li>Temporary ICT teacher</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Bachelor of Science in Information Technology</div>
+                            <div class="card-subtitle">Tom Mboya University — Homa Bay, Kenya</div>
+                        </div>
+                        <span class="date-badge">Sept 2024 – Sept 2028</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Education is currently being sponsored (referral from university available upon request).</li>
+                        <li>Outstanding academic performance and results (available upon request).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- References Section -->
+            <section class="section">
+                <h2 class="section-title">References</h2>
+                <p class="reference-text">References are available upon request.</p>
+            </section>
+
+            <!-- Roadmap Section -->
+            <section class="section">
+                <h2 class="section-title">Roadmap</h2>
+                <div class="roadmap-container">
+                    <!-- 🔗 REPLACE THE URL BELOW WITH YOUR ACTUAL ROADMAP LINK -->
+                    <a href="https://roadmap.sh/full-stack" target="_blank" class="roadmap-link">
+                        View My Professional & Academic Roadmap ➔
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+</body>
+</html>
